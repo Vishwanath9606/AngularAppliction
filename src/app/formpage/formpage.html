@@ -1,0 +1,118 @@
+<div class="container">
+
+  <h2>User Registration</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="submitForm()">
+
+    <!-- Name -->
+    <div>
+      <label>Name</label>
+
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Enter your name">
+
+      <div
+        class="validation-error"
+        *ngIf="userForm.get('name')?.touched &&
+               userForm.get('name')?.invalid">
+
+        Name is required
+
+      </div>
+    </div>
+
+
+    <!-- Email -->
+    <div>
+      <label>Email</label>
+
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter email">
+
+      <div
+        class="validation-error"
+        *ngIf="userForm.get('email')?.touched &&
+               userForm.get('email')?.invalid">
+
+        Please enter a valid email
+
+      </div>
+    </div>
+
+
+    <!-- Mobile -->
+    <div>
+      <label>Mobile</label>
+
+      <input
+        type="text"
+        formControlName="mobile"
+        placeholder="Enter 10 digit mobile number">
+
+      <div
+        class="validation-error"
+        *ngIf="userForm.get('mobile')?.touched &&
+               userForm.get('mobile')?.invalid">
+
+        Mobile number must contain 10 digits
+
+      </div>
+    </div>
+
+
+    <!-- Age -->
+    <div>
+      <label>Age</label>
+
+      <input
+        type="number"
+        formControlName="age"
+        placeholder="Enter age">
+
+      <div
+        class="validation-error"
+        *ngIf="userForm.get('age')?.touched &&
+               userForm.get('age')?.invalid">
+
+        Age must be between 18 and 100
+
+      </div>
+    </div>
+
+
+    <!-- City -->
+    <div>
+      <label>City</label>
+
+      <input
+        type="text"
+        formControlName="city"
+        placeholder="Enter city">
+
+      <div
+        class="validation-error"
+        *ngIf="userForm.get('city')?.touched &&
+               userForm.get('city')?.invalid">
+
+        City is required
+
+      </div>
+    </div>
+
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      [disabled]="userForm.invalid">
+
+      Submit
+
+    </button>
+
+  </form>
+
+</div>
